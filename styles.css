@@ -1392,3 +1392,12 @@ footer {
     gap: 1.75rem;
   }
 }
+
+/* Tighten the gap between Works and Community */
+#works {
+  padding-bottom: 2rem;
+}
+
+#community {
+  padding-top: 2rem;
+}
