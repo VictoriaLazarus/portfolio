@@ -1,4 +1,4 @@
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
   /* ── HAMBURGER MENU ── */
   var btn = document.getElementById('hamburgerBtn');
   var menu = document.getElementById('mobileMenu');
@@ -18,17 +18,17 @@ document.addEventListener('DOMContentLoaded', function() {
     btn.classList.remove('open');
     document.body.style.overflow = '';
   }
-  btn.addEventListener('click', function(e) {
+  btn.addEventListener('click', function (e) {
     e.stopPropagation();
     isOpen ? closeMenu() : openMenu();
   });
   overlay.addEventListener('click', closeMenu);
-  document.querySelectorAll('.mobile-link').forEach(function(link) {
+  document.querySelectorAll('.mobile-link').forEach(function (link) {
     link.addEventListener('click', closeMenu);
   });
 
   /* ── TYPING — MULTILINGUAL GREETING ── */
-  var greetings = ['Hi','Bonjour','Hola','Ciao','Olá','こんにちは','Hallo','مرحبا','Привет','Nǐ hǎo'];
+  var greetings = ['Hi', 'Bonjour', 'Hola', 'Ciao', 'Olá', 'こんにちは', 'Hallo', 'مرحبا', 'Привет', 'Nǐ hǎo'];
   var typingEl = document.querySelector('.typing-text');
   if (typingEl) {
     typingEl.textContent = 'Hi';
@@ -51,20 +51,20 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   /* ── DISCIPLINE ROTATOR ── */
-  var disciplines = ['Technical Writer','Documentation Engineer','AI Content Systems Specialist','Content Strategist','API Writer','Knowledge Architect'];
+  var disciplines = ['Technical Writer', 'Developer Advocate', 'Documentation Engineer', 'AI Content Workflow Specialist', 'Content Strategist', 'API Writer', 'Knowledge Architect'];
   var disciplineEl = document.querySelector('.discipline-word');
   var di = 0;
   if (disciplineEl) {
     disciplineEl.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
-    setInterval(function() {
+    setInterval(function () {
       disciplineEl.style.opacity = '0';
       disciplineEl.style.transform = 'translateY(-8px)';
-      setTimeout(function() {
+      setTimeout(function () {
         di = (di + 1) % disciplines.length;
         disciplineEl.textContent = disciplines[di];
         disciplineEl.style.transform = 'translateY(8px)';
-        requestAnimationFrame(function() {
-          requestAnimationFrame(function() {
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
             disciplineEl.style.opacity = '1';
             disciplineEl.style.transform = 'translateY(0)';
           });
@@ -76,13 +76,13 @@ document.addEventListener('DOMContentLoaded', function() {
   /* ── SCROLL FADE-UP ── */
   var fadeEls = document.querySelectorAll('.fade-up');
   if ('IntersectionObserver' in window) {
-    var observer = new IntersectionObserver(function(entries) {
-      entries.forEach(function(e) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
         if (e.isIntersecting) e.target.classList.add('visible');
       });
     }, { threshold: 0.08 });
-    fadeEls.forEach(function(el) { observer.observe(el); });
+    fadeEls.forEach(function (el) { observer.observe(el); });
   } else {
-    fadeEls.forEach(function(el) { el.classList.add('visible'); });
+    fadeEls.forEach(function (el) { el.classList.add('visible'); });
   }
 });
