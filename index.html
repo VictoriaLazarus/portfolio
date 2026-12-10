@@ -10,7 +10,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;1,400;1,700&family=Outfit:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=10" />
+  <link rel="stylesheet" href="styles.css?v=12" />
   <style>
     /* ── CUSTOM CARD VISUALS ── */
     .card-visual {
@@ -383,66 +383,177 @@
     <p class="section-sub fade-up">A selection of work spanning API documentation, technical content, and measurable
       product impact.</p>
 
-    <!-- FEATURED PROJECT SPOTLIGHT -->
-    <div class="spotlight fade-up">
-      <div class="spotlight-visual cv-navy">
-        <span class="spotlight-visual-tag">Docs-as-Code</span>
-
-        <div class="spotlight-pipeline">
-          <div class="sp-step"><span class="sp-dot"></span><span class="sp-label">Write in Markdown/MDX</span></div>
-          <div class="sp-step"><span class="sp-dot"></span><span class="sp-label">Commit &amp; push to Git</span></div>
-          <div class="sp-step"><span class="sp-dot"></span><span class="sp-label">GitHub Actions builds the site</span>
+    <!-- API DOCUMENTATION PROJECTS -->
+    <article class="project fade-up">
+      <div class="project-media">
+        <div class="project-frame">
+          <div class="project-frame-bar" aria-hidden="true">
+            <span></span><span></span><span></span><!-- vale off --><em>victorialazarus.github.io/api-documentation-guide</em><!-- vale on -->
           </div>
-          <div class="sp-step"><span class="sp-dot"></span><span class="sp-label">Deploys live to GitHub Pages</span>
+          <div class="project-shots">
+            <a class="project-shot is-active" href="images/api-guide-request-examples.webp" target="_blank"
+              rel="noopener noreferrer" title="Open full size">
+              <img src="images/api-guide-request-examples.webp"
+                alt="API Documentation Guide page on request examples, showing a GET request with query parameters, the Part IV sidebar and the on-page contents list"
+                width="1918" height="870" loading="lazy" />
+            </a>
+            <a class="project-shot" href="images/api-guide-json.webp" target="_blank" rel="noopener noreferrer"
+              title="Open full size" hidden>
+              <img src="images/api-guide-json.webp"
+                alt="API Documentation Guide page explaining JSON objects with a Fight Club example, the course sidebar and the on-page contents list"
+                width="1918" height="870" loading="lazy" />
+            </a>
           </div>
         </div>
-
-        <div class="spotlight-terminal">
-          <p><span class="st-dim">$</span> git push origin main</p>
-          <p class="st-accent">✓ Live in ~90 seconds, no manual steps</p>
+        <div class="project-tabs" role="group" aria-label="Screenshots of the API Documentation Guide">
+          <button type="button" class="project-tab is-active" aria-pressed="true">Request examples</button>
+          <button type="button" class="project-tab" aria-pressed="false">JSON basics</button>
         </div>
       </div>
-      <div class="spotlight-body">
-        <span class="spotlight-eyebrow">✦ In Focus</span>
-        <h3 class="spotlight-title">API Documentation Guide</h3>
-        <p class="spotlight-desc">A technical-writer-focused guide to API documentation, covering the process from
+      <div class="project-body">
+        <span class="project-eyebrow">✦ In Focus</span>
+        <h3 class="project-title">API Documentation Guide</h3>
+        <p class="project-desc">A technical-writer-focused guide to API documentation, covering the process from
           understanding and testing APIs to structuring and publishing clear, useful documentation. The guide also
           serves as a working Docs-as-Code project, built and deployed with Docusaurus.</p>
-        <div class="spotlight-tags">
+        <dl class="project-facts">
+          <div>
+            <dt>Problem</dt>
+            <dd>Learning resources were either developer tutorials on building or consuming APIs, or API references
+              that assumed you already understood REST, HTTP, JSON, and authentication. Nothing bridged the two for a
+              complete beginner.</dd>
+          </div>
+          <div>
+            <dt>What I did</dt>
+            <dd>Built a progressive, technical-writer-first guide in Docusaurus. It starts with API fundamentals, then
+              moves through exploring, documenting, and publishing an API. Written in Markdown/MDX and
+              version-controlled
+              in Git.</dd>
+          </div>
+          <div>
+            <dt>Result</dt>
+            <dd>The guide about docs-as-code is itself published with docs-as-code: every push to main builds the
+              Docusaurus site and deploys it to GitHub Pages in about 90 seconds, with no manual steps.</dd>
+          </div>
+        </dl>
+        <ul class="tool-chips" aria-label="Tools">
+          <li class="tool-chips-label" aria-hidden="true">Tools</li>
           <!-- vale off -->
-          <span>Docusaurus</span><span>Git &amp; GitHub</span><span>GitHub
-            Actions</span><span>Markdown/MDX</span><span>CI/CD</span>
+          <li>Git</li>
+          <li>GitHub</li>
+          <li>Markdown</li>
+          <li>Vale</li>
+          <li>GitHub Actions</li>
+          <li>Docusaurus</li>
           <!-- vale on -->
-        </div>
-        <div class="spotlight-cta">
-          <a href="case-study-api-docs.html" class="btn btn-primary">Read the Case Study</a>
-          <a href="https://victorialazarus.github.io/api-documentation-guide/" target="_blank"
-            class="btn btn-outline">Visit Live Site</a>
+        </ul>
+        <div class="project-cta">
+          <a href="https://victorialazarus.github.io/api-documentation-guide/" target="_blank" rel="noopener noreferrer"
+            class="btn btn-primary">Visit Live Site</a>
+          <a href="https://github.com/VictoriaLazarus/api-documentation-guide" target="_blank" rel="noopener noreferrer"
+            class="btn btn-outline">View Repo</a>
+          <a href="case-study-api-docs.html" class="project-link">Read the full case study →</a>
         </div>
       </div>
-    </div>
+    </article>
 
-    <!-- FEATURED WORKS -->
-    <div class="works-grid">
-
-      <a href="case-study-tmdb-api.html" class="work-card">
-        <div class="work-card-img">
-          <div class="card-visual cv-purple">
-            <span class="card-visual-icon">TMDB API</span>
-            <span class="card-visual-tag">Mintlify · OpenAPI 3.0</span>
+    <article class="project project--flip fade-up">
+      <div class="project-media">
+        <div class="project-frame">
+          <div class="project-frame-bar" aria-hidden="true">
+            <span></span><span></span><span></span><!-- vale off --><em>techwith-vicky.mintlify.site</em><!-- vale on -->
           </div>
-          <span class="work-card-type apidoc">API Doc</span>
+          <div class="project-shots">
+            <a class="project-shot is-active" href="images/tmdb-create-session.webp" target="_blank"
+              rel="noopener noreferrer" title="Open full size">
+              <img src="images/tmdb-create-session.webp"
+                alt="TMDB API reference page for the Create Session endpoint on Mintlify, with a cURL request example and 200 and 401 response examples"
+                width="1918" height="870" loading="lazy" />
+            </a>
+            <a class="project-shot" href="images/tmdb-overview.webp" target="_blank" rel="noopener noreferrer"
+              title="Open full size" hidden>
+              <img src="images/tmdb-overview.webp"
+                alt="TMDB API Documentation overview page on Mintlify, with a download link for the OpenAPI specification and cards for getting set up and authenticating"
+                width="1918" height="870" loading="lazy" />
+            </a>
+          </div>
         </div>
-        <div class="work-card-body">
-          <p class="work-card-meta">Mintlify <span>·</span> OpenAPI Reference</p>
-          <p class="work-card-title">TMDB API Developer Guide</p>
+        <div class="project-tabs" role="group" aria-label="Screenshots of the TMDB API Developer Guide">
+          <button type="button" class="project-tab is-active" aria-pressed="true">Endpoint page</button>
+          <button type="button" class="project-tab" aria-pressed="false">Overview</button>
         </div>
-        <div class="work-card-arrow"><span class="work-card-pill">Read guide&nbsp;<svg viewBox="0 0 16 16" fill="none"
-              stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 8h10M9 4l4 4-4 4" />
-            </svg></span></div>
-      </a>
+      </div>
+      <div class="project-body">
+        <span class="project-eyebrow">API Reference</span>
+        <h3 class="project-title">TMDB API Developer Guide</h3>
+        <p class="project-desc">An API documentation project covering 52 operations across 51 paths of The Movie
+          Database (TMDB) API.</p>
+        <dl class="project-facts">
+          <div>
+            <dt>Problem</dt>
+            <dd>API documentation can look complete while still containing gaps between documented behavior and what
+              an API actually returns. I set out to close that gap through hands-on API testing, not by relying only on
+              the existing documentation.</dd>
+          </div>
+          <div>
+            <dt>What I did</dt>
+            <dd>Tested each endpoint against the live API in Postman, generated an OpenAPI 3.0 specification from the
+              results, then reviewed and corrected it in Swagger Editor. Published the finished spec as a developer
+              reference on Mintlify.</dd>
+          </div>
+          <div>
+            <dt>Result</dt>
+            <dd>Every check below was run against the finished specification before publishing.
+              <div class="project-stats">
+                <div class="project-stat"><strong>52</strong><span>operations documented</span></div>
+                <div class="project-stat"><strong>52 / 52</strong><span>unique operation IDs</span></div>
+                <div class="project-stat"><strong>0</strong><span>broken local $refs</span></div>
+                <div class="project-stat"><strong>0</strong><span>missing path parameters</span></div>
+                <div class="project-stat"><strong>0</strong><span>broken documentation URLs</span></div>
+              </div>
+            </dd>
+          </div>
+        </dl>
+        <ul class="tool-chips" aria-label="Tools">
+          <li class="tool-chips-label" aria-hidden="true">Tools</li>
+          <!-- vale off -->
+          <li>Git</li>
+          <li>GitHub</li>
+          <li>Markdown</li>
+          <li>Vale</li>
+          <li>Postman</li>
+          <li>Swagger Editor</li>
+          <li>OpenAPI Spec</li>
+          <li>Mintlify</li>
+          <li>GitHub Actions</li>
+          <!-- vale on -->
+        </ul>
+        <div class="project-cta">
+          <a href="https://techwith-vicky.mintlify.site/overview/introduction" target="_blank" rel="noopener noreferrer"
+            class="btn btn-primary">View the Guide</a>
+          <a href="case-study-tmdb-api.html" class="project-link">Read the full case study →</a>
+        </div>
+      </div>
+    </article>
 
+    <!-- DEVART WEBSITE CONTENT -->
+    <div class="works-group fade-up">
+      <h3 class="works-group-title">Devart website content</h3>
+      <ul class="tool-chips" aria-label="Tools">
+        <li class="tool-chips-label" aria-hidden="true">Tools</li>
+        <!-- vale off -->
+        <li>Git</li>
+        <li>GitLab</li>
+        <li>SourceTree</li>
+        <li>Docker</li>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>Figma</li>
+        <li>Photoshop</li>
+        <!-- vale on -->
+      </ul>
+    </div>
+    <div class="works-grid works-grid--3">
       <a href="https://www.devart.com/success-story/vivo.html" target="_blank" class="work-card">
         <div class="work-card-img">
           <div class="card-visual cv-emerald">
@@ -477,7 +588,6 @@
               <path d="M3 8h10M9 4l4 4-4 4" />
             </svg></span></div>
       </a>
-
       <a href="https://www.devart.com/odbc/access/getting-started-guide.html" target="_blank" class="work-card">
         <div class="work-card-img">
           <div class="card-visual cv-teal">
@@ -495,25 +605,6 @@
               <path d="M3 8h10M9 4l4 4-4 4" />
             </svg></span></div>
       </a>
-
-      <a href="https://blog.devart.com/how-to-use-ai-for-mysql.html" target="_blank" class="work-card">
-        <div class="work-card-img">
-          <div class="card-visual cv-teal">
-            <span class="card-visual-icon">AI / MySQL</span>
-            <span class="card-visual-tag">Devart Blog</span>
-          </div>
-          <span class="work-card-type guide">Tutorial</span>
-        </div>
-        <div class="work-card-body">
-          <p class="work-card-meta">Devart Blog <span>·</span> AI / MySQL</p>
-          <p class="work-card-title">How to Use AI for MySQL</p>
-        </div>
-        <div class="work-card-arrow"><span class="work-card-pill">Read article&nbsp;<svg viewBox="0 0 16 16" fill="none"
-              stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 8h10M9 4l4 4-4 4" />
-            </svg></span></div>
-      </a>
-
       <a href="https://www.devart.com/dbforge/postgresql/studio/what-is-supabase.html" target="_blank"
         class="work-card">
         <div class="work-card-img">
@@ -532,7 +623,6 @@
               <path d="M3 8h10M9 4l4 4-4 4" />
             </svg></span></div>
       </a>
-
       <a href="https://www.devart.com/dotconnect/postgresql/connect-postgresql-in-net.html" target="_blank"
         class="work-card">
         <div class="work-card-img">
@@ -551,7 +641,39 @@
               <path d="M3 8h10M9 4l4 4-4 4" />
             </svg></span></div>
       </a>
+    </div>
 
+    <!-- BLOG ARTICLES -->
+    <div class="works-group fade-up">
+      <h3 class="works-group-title">Blog articles</h3>
+      <ul class="tool-chips" aria-label="Devart blog">
+        <li class="tool-chips-label" aria-hidden="true">Devart blog</li>
+        <!-- vale off -->
+        <li>WordPress</li>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>Figma</li>
+        <!-- vale on -->
+      </ul>
+    </div>
+    <div class="works-grid works-grid--3">
+      <a href="https://blog.devart.com/how-to-use-ai-for-mysql.html" target="_blank" class="work-card">
+        <div class="work-card-img">
+          <div class="card-visual cv-teal">
+            <span class="card-visual-icon">AI / MySQL</span>
+            <span class="card-visual-tag">Devart Blog</span>
+          </div>
+          <span class="work-card-type guide">Tutorial</span>
+        </div>
+        <div class="work-card-body">
+          <p class="work-card-meta">Devart Blog <span>·</span> AI / MySQL</p>
+          <p class="work-card-title">How to Use AI for MySQL</p>
+        </div>
+        <div class="work-card-arrow"><span class="work-card-pill">Read article&nbsp;<svg viewBox="0 0 16 16" fill="none"
+              stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 8h10M9 4l4 4-4 4" />
+            </svg></span></div>
+      </a>
       <a href="https://blog.devart.com/datareader-vs-dataset-a-guide-to-connected-and-disconnected-data-access.html"
         target="_blank" class="work-card">
         <div class="work-card-img">
@@ -570,7 +692,6 @@
               <path d="M3 8h10M9 4l4 4-4 4" />
             </svg></span></div>
       </a>
-
       <a href="https://blog.devart.com/vector-database-explained-architecture-use-cases-examples.html" target="_blank"
         class="work-card">
         <div class="work-card-img">
@@ -589,7 +710,6 @@
               <path d="M3 8h10M9 4l4 4-4 4" />
             </svg></span></div>
       </a>
-
       <a href="https://blog.devart.com/entra-id-authentication.html" target="_blank" class="work-card">
         <div class="work-card-img">
           <div class="card-visual cv-slate">
@@ -607,7 +727,6 @@
               <path d="M3 8h10M9 4l4 4-4 4" />
             </svg></span></div>
       </a>
-
       <a href="https://blog.devart.com/mariadb-12-guide.html" target="_blank" class="work-card">
         <div class="work-card-img">
           <div class="card-visual cv-slate">
@@ -617,15 +736,16 @@
           <span class="work-card-type">Release guide</span>
         </div>
         <div class="work-card-body">
+          <!-- vale off -->
           <p class="work-card-meta">Devart Blog <span>·</span> MariaDB</p>
           <p class="work-card-title">MariaDB 12 Guide</p>
+          <!-- vale on -->
         </div>
         <div class="work-card-arrow"><span class="work-card-pill">Read article&nbsp;<svg viewBox="0 0 16 16" fill="none"
               stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M3 8h10M9 4l4 4-4 4" />
             </svg></span></div>
       </a>
-
       <a href="https://vickylazarus.hashnode.dev/dark-mode-toggle-with-css-html-and-javascript-a-complete-guide"
         target="_blank" class="work-card">
         <div class="work-card-img">
@@ -950,7 +1070,10 @@
           I would gladly work with her again, and I recommend her without reservation for roles requiring strong
           technical writing, attention to detail, and the ability to bridge engineering and editorial work.
 
+          <!-- vale off -->
           Please feel free to contact me if any further information would be helpful.
+          <!-- vale on -->
+        </p>
         </p>
         <div class="rec-author">
           <div class="rec-avatar">YP</div>
@@ -1001,7 +1124,7 @@
     </div>
   </footer>
 
-  <script src="scripts.js"></script>
+  <script src="scripts.js?v=2"></script>
 </body>
 
 </html>

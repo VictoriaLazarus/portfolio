@@ -1401,3 +1401,260 @@ footer {
 #community {
   padding-top: 2rem;
 }
+
+/* ══════ FEATURED PROJECTS (screenshot + problem / what I did / result) ══════ */
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 3vw, 2.75rem);
+  align-items: center;
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius-lg);
+}
+
+.project+.project {
+  margin-top: 1.5rem;
+}
+
+.project--flip .project-media {
+  order: 2;
+}
+
+.project-frame {
+  overflow: hidden;
+  background: #111;
+  border: 1px solid var(--border2);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+}
+
+.project-frame-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 0.85rem;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid var(--border);
+}
+
+.project-frame-bar span {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--border2);
+  flex: none;
+}
+
+.project-frame-bar em {
+  margin-left: 0.6rem;
+  overflow: hidden;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  font-style: normal;
+  color: var(--text3);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.project-shot {
+  display: block;
+}
+
+.project-shot[hidden] {
+  display: none;
+}
+
+.project-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.project-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+}
+
+.project-tab {
+  font: inherit;
+  font-size: 0.8rem;
+  padding: 0.4rem 0.9rem;
+  color: var(--text2);
+  background: transparent;
+  border: 1px solid var(--border2);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color var(--transition), border-color var(--transition), background var(--transition);
+}
+
+.project-tab:hover,
+.project-tab.is-active {
+  color: var(--accent2);
+  border-color: var(--accent);
+  background: rgba(201, 149, 42, 0.1);
+}
+
+.project-tab:focus-visible,
+.project-link:focus-visible {
+  outline: 2px solid var(--accent2);
+  outline-offset: 2px;
+}
+
+.project-eyebrow {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent2);
+}
+
+.project-title {
+  margin-bottom: 0.75rem;
+  font-family: 'Fraunces', serif;
+  font-size: clamp(1.5rem, 2.4vw, 1.95rem);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.project-desc {
+  margin-bottom: 1.25rem;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--text2);
+}
+
+.project-facts {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.project-facts dt {
+  margin-bottom: 0.25rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-coral);
+}
+
+.project-facts dd {
+  font-size: 0.93rem;
+  line-height: 1.65;
+  color: var(--text2);
+}
+
+.project-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+  gap: 0.6rem;
+  margin-top: 0.85rem;
+}
+
+.project-stat {
+  padding: 0.6rem 0.75rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.project-stat strong {
+  display: block;
+  font-family: 'Fraunces', serif;
+  font-size: 1.4rem;
+  line-height: 1.1;
+  color: var(--accent2);
+}
+
+.project-stat span {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.72rem;
+  line-height: 1.35;
+  color: var(--text3);
+}
+
+.tool-chips {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.tool-chips li {
+  padding: 0.3rem 0.65rem;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--text2);
+  border: 1px solid var(--border2);
+  border-radius: 999px;
+}
+
+.tool-chips li.tool-chips-label {
+  padding: 0 0.35rem 0 0;
+  font-family: inherit;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text3);
+  border: 0;
+}
+
+.project-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-top: 1.25rem;
+}
+
+.project-link {
+  font-size: 0.9rem;
+  color: var(--text2);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: color var(--transition);
+}
+
+.project-link:hover {
+  color: var(--accent2);
+}
+
+.works-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin: 3.5rem 0 1.25rem;
+}
+
+.works-group-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+@media (min-width: 1400px) {
+  .works-grid--3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .project {
+    grid-template-columns: 1fr;
+  }
+
+  .project--flip .project-media {
+    order: 0;
+  }
+}

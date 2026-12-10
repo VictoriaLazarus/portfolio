@@ -85,4 +85,22 @@ document.addEventListener('DOMContentLoaded', function () {
   } else {
     fadeEls.forEach(function (el) { el.classList.add('visible'); });
   }
+
+  /* ── PROJECT SCREENSHOT TABS ── */
+  document.querySelectorAll('.project-media').forEach(function (media) {
+    var tabs = media.querySelectorAll('.project-tab');
+    var shots = media.querySelectorAll('.project-shot');
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () {
+        tabs.forEach(function (t, j) {
+          var on = i === j;
+          t.classList.toggle('is-active', on);
+          t.setAttribute('aria-pressed', on ? 'true' : 'false');
+          if (shots[j]) { shots[j].hidden = !on; shots[j].classList.toggle('is-active', on); }
+        });
+      });
+    });
+  });
 });
+
+
