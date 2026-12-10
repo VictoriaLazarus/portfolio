@@ -1404,10 +1404,9 @@ footer {
 
 /* ══════ FEATURED PROJECTS (screenshot + problem / what I did / result) ══════ */
 .project {
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  gap: clamp(1.5rem, 3vw, 2.75rem);
-  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.5rem, 3vw, 2.25rem);
   padding: clamp(1.25rem, 2.5vw, 2rem);
   background: var(--surface);
   border: 1px solid var(--border2);
@@ -1418,8 +1417,11 @@ footer {
   margin-top: 1.5rem;
 }
 
-.project--flip .project-media {
-  order: 2;
+.project-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: start;
 }
 
 .project-frame {
@@ -1650,11 +1652,7 @@ footer {
 }
 
 @media (max-width: 900px) {
-  .project {
+  .project-body {
     grid-template-columns: 1fr;
-  }
-
-  .project--flip .project-media {
-    order: 0;
   }
 }
