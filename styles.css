@@ -1404,9 +1404,13 @@ footer {
 
 /* ══════ FEATURED PROJECTS (screenshot + problem / what I did / result) ══════ */
 .project {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(1.5rem, 3vw, 2.25rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "media intro"
+    "facts facts";
+  gap: clamp(1.5rem, 3vw, 2.25rem) clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
   padding: clamp(1.25rem, 2.5vw, 2rem);
   background: var(--surface);
   border: 1px solid var(--border2);
@@ -1417,11 +1421,17 @@ footer {
   margin-top: 1.5rem;
 }
 
+/* lets the intro and facts sit directly in the grid above */
 .project-body {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-  gap: clamp(1.5rem, 4vw, 3.5rem);
-  align-items: start;
+  display: contents;
+}
+
+.project-media {
+  grid-area: media;
+}
+
+.project-intro {
+  grid-area: intro;
 }
 
 .project-frame {
@@ -1429,31 +1439,31 @@ footer {
   background: #111;
   border: 1px solid var(--border2);
   border-radius: var(--radius);
-  box-shadow: var(--shadow-lg);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
 }
 
 .project-frame-bar {
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.55rem 0.85rem;
+  padding: 0.5rem 0.8rem;
   background: rgba(255, 255, 255, 0.04);
   border-bottom: 1px solid var(--border);
 }
 
 .project-frame-bar span {
-  width: 0.55rem;
-  height: 0.55rem;
+  width: 0.5rem;
+  height: 0.5rem;
   border-radius: 50%;
   background: var(--border2);
   flex: none;
 }
 
 .project-frame-bar em {
-  margin-left: 0.6rem;
+  margin-left: 0.5rem;
   overflow: hidden;
   font-family: 'DM Mono', monospace;
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   font-style: normal;
   color: var(--text3);
   white-space: nowrap;
@@ -1478,13 +1488,13 @@ footer {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-top: 0.85rem;
+  margin-top: 0.75rem;
 }
 
 .project-tab {
   font: inherit;
-  font-size: 0.8rem;
-  padding: 0.4rem 0.9rem;
+  font-size: 0.78rem;
+  padding: 0.35rem 0.8rem;
   color: var(--text2);
   background: transparent;
   border: 1px solid var(--border2);
@@ -1508,8 +1518,8 @@ footer {
 
 .project-eyebrow {
   display: block;
-  margin-bottom: 0.5rem;
-  font-size: 0.72rem;
+  margin-bottom: 0.4rem;
+  font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1517,50 +1527,53 @@ footer {
 }
 
 .project-title {
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.6rem;
   font-family: 'Fraunces', serif;
-  font-size: clamp(1.5rem, 2.4vw, 1.95rem);
+  font-size: clamp(1.35rem, 2.1vw, 1.7rem);
   font-weight: 700;
   color: var(--text);
 }
 
 .project-desc {
-  margin-bottom: 1.25rem;
-  font-size: 0.95rem;
-  line-height: 1.7;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  line-height: 1.65;
   color: var(--text2);
 }
 
 .project-facts {
+  grid-area: facts;
   display: grid;
-  gap: 1rem;
-  margin-bottom: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
 }
 
 .project-facts dt {
-  margin-bottom: 0.25rem;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  margin-bottom: 0.35rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--accent-coral);
 }
 
 .project-facts dd {
-  font-size: 0.93rem;
+  font-size: 0.88rem;
   line-height: 1.65;
   color: var(--text2);
 }
 
 .project-stats {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
-  gap: 0.6rem;
-  margin-top: 0.85rem;
+  grid-template-columns: repeat(auto-fit, minmax(95px, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.75rem;
 }
 
 .project-stat {
-  padding: 0.6rem 0.75rem;
+  padding: 0.5rem 0.65rem;
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -1569,7 +1582,7 @@ footer {
 .project-stat strong {
   display: block;
   font-family: 'Fraunces', serif;
-  font-size: 1.4rem;
+  font-size: 1.2rem;
   line-height: 1.1;
   color: var(--accent2);
 }
@@ -1577,7 +1590,7 @@ footer {
 .project-stat span {
   display: block;
   margin-top: 0.15rem;
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   line-height: 1.35;
   color: var(--text3);
 }
@@ -1587,20 +1600,20 @@ footer {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.35rem;
 }
 
 .tool-chips li {
-  padding: 0.3rem 0.65rem;
+  padding: 0.25rem 0.6rem;
   font-family: 'DM Mono', monospace;
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   color: var(--text2);
   border: 1px solid var(--border2);
   border-radius: 999px;
 }
 
 .tool-chips li.tool-chips-label {
-  padding: 0 0.35rem 0 0;
+  padding: 0 0.3rem 0 0;
   font-family: inherit;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -1613,12 +1626,22 @@ footer {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem 1rem;
-  margin-top: 1.25rem;
+  gap: 0.6rem 1rem;
+  margin-top: 1.1rem;
+}
+
+/* smaller buttons inside project blocks */
+.project-cta .btn {
+  padding: 0.55rem 1.1rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  box-shadow: none;
 }
 
 .project-link {
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   color: var(--text2);
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -1652,7 +1675,11 @@ footer {
 }
 
 @media (max-width: 900px) {
-  .project-body {
+  .project {
     grid-template-columns: 1fr;
+    grid-template-areas:
+      "media"
+      "intro"
+      "facts";
   }
 }
